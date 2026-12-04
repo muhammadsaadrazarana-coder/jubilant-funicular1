@@ -32,4 +32,8 @@ jobs:
         shell: pwsh
         run: |
           Write-Host "RDP ready. User: runneradmin"
-          Start-Sleep -Seconds 21000
+          $end = (Get-Date).AddSeconds(21000)
+          while ((Get-Date) -lt $end) {
+            Write-Host "alive $(Get-Date -Format HH:mm:ss)"
+            Start-Sleep -Seconds 60
+          }
